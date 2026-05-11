@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>糖友脂肪肾风险自测</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Microsoft YaHei', 'PingFang SC', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 600px;
+            width: 100%;
+            padding: 40px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            color: #2c3e50;
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #7f8c8d;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #34495e;
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .fatty-liver-status {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            border-left: 4px solid #95a5a6;
+        }
+
+        .fatty-liver-status.active {
+            background: #fff3cd;
+            border-left-color: #ffc107;
+        }
+
+        .fatty-liver-status h3 {
+            color: #2c3e50;
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+
+        .fatty-liver-status p {
+            color: #7f8c8d;
+            font-size: 13px;
+        }
+
+        .calculate-btn {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 30px;
+        }
+
+        .calculate-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+
+        .calculate-btn:active {
+            transform: translateY(0);
+        }
+
+        .result-section {
+            display: none;
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 15px;
+            margin-top: 20px;
+        }
+
+        .result-section.show {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .result-item {
+            margin-bottom: 15px;
+        }
+
+        .result-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .result-label {
+            color: #7f8c8d;
+            font-size: 13px;
+            margin-bottom: 5px;
+        }
+
+        .result-value {
+            color: #2c3e50;
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .risk-message {
+            margin-top: 20px;
+            padding: 20px;
+            border-radius: 10px;
+            line-height: 1.8;
+        }
+
+        .risk-low {
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+            color: #155724;
+        }
+
+        .risk-medium {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            color: #856404;
+        }
+
+        .risk-high {
+            background: #f8d7da;
+            border-left: 4px solid #dc3545;
+            color: #721c24;
+        }
+
+        .disclaimer {
+            margin-top: 30px;
+            padding: 15px;
+            background: #e7f3ff;
+            border-radius: 10px;
+            border-left: 4px solid #2196F3;
+        }
+
+        .disclaimer p {
+            color: #0c5460;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .formula-info {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .formula-info p {
+            color: #7f8c8d;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>糖友脂肪肾风险自测</h1>
+            <p>根据您的代谢指标，评估脂肪肾风险程度</p>
+        </div>
+
+        <div class="form-group">
+            <label for="fattyLiverScore">脂肪肝分数</label>
+            <input type="number" id="fattyLiverScore" placeholder="请输入脂肪肝分数" step="0.1">
+        </div>
+
+        <div class="fatty-liver-status" id="fattyLiverStatus">
+            <h3>脂肪肝状态</h3>
+            <p id="fattyLiverText">请输入脂肪肝分数进行判断</p>
+        </div>
+
+        <div class="form-group">
+            <label for="hsCRP">最近3月平均超敏C反应蛋白 (mg/L)</label>
+            <input type="number" id="hsCRP" placeholder="请输入超敏C反应蛋白值" step="0.01">
+        </div>
+
+        <div class="form-group">
+            <label for="FCP">最近3月平均空腹CP (ng/mL)</label>
+            <input type="number" id="FCP" placeholder="请输入空腹CP值" step="0.01">
+        </div>
+
+        <button class="calculate-btn" onclick="calculateRisk()">开始计算风险</button>
+
+        <div class="result-section" id="resultSection">
+            <div class="result-item">
+                <div class="result-label">Logit值</div>
+                <div class="result-value" id="logitValue">-</div>
+            </div>
+            <div class="result-item">
+                <div class="result-label">风险概率</div>
+                <div class="result-value" id="probabilityValue">-</div>
+            </div>
+            <div class="risk-message" id="riskMessage"></div>
+        </div>
+
+        <div class="formula-info">
+            <p><strong>计算公式：</strong></p>
+            <p>Logit(FK=1) = 2.31 × 脂肪肝状态 + 0.16 × FCP + 0.10 × hsCRP</p>
+            <p style="margin-top: 8px; font-size: 11px;">注：脂肪肝状态：存在=1，不存在=0</p>
+        </div>
+
+        <div class="disclaimer">
+            <p><strong>免责声明：</strong>本自测工具仅供参考，不能替代专业医疗诊断。如有健康问题，请及时就医咨询专业医生。</p>
+        </div>
+    </div>
+
+    <script>
+        // 监听脂肪肝分数输入
+        document.getElementById('fattyLiverScore').addEventListener('input', function() {
+            const score = parseFloat(this.value);
+            const statusDiv = document.getElementById('fattyLiverStatus');
+            const statusText = document.getElementById('fattyLiverText');
+            
+            if (isNaN(score)) {
+                statusDiv.classList.remove('active');
+                statusText.textContent = '请输入脂肪肝分数进行判断';
+            } else if (score >= 5) {
+                statusDiv.classList.add('active');
+                statusText.textContent = '存在脂肪肝（分数 ≥ 5）';
+            } else {
+                statusDiv.classList.remove('active');
+                statusText.textContent = '不存在脂肪肝（分数 < 5）';
+            }
+        });
+
+        // 计算风险
+        function calculateRisk() {
+            const fattyLiverScore = parseFloat(document.getElementById('fattyLiverScore').value);
+            const hsCRP = parseFloat(document.getElementById('hsCRP').value);
+            const FCP = parseFloat(document.getElementById('FCP').value);
+
+            // 验证输入
+            if (isNaN(fattyLiverScore) || isNaN(hsCRP) || isNaN(FCP)) {
+                alert('请填写所有必填项！');
+                return;
+            }
+
+            // 判断脂肪肝状态
+            const fattyLiver = fattyLiverScore >= 5 ? 1 : 0;
+
+            // 计算Logit值
+            const logit = 2.31 * fattyLiver + 0.16 * FCP + 0.10 * hsCRP;
+
+            // 转换为概率（sigmoid函数）
+            const probability = 1 / (1 + Math.exp(-logit));
+
+            // 显示结果
+            document.getElementById('logitValue').textContent = logit.toFixed(4);
+            document.getElementById('probabilityValue').textContent = (probability * 100).toFixed(2) + '%';
+
+            // 显示风险提示
+            const messageDiv = document.getElementById('riskMessage');
+            let message = '';
+            let riskClass = '';
+
+            if (probability < 0.2) {
+                message = '当前脂肪肾风险较低，请继续保持健康的生活方式，定期监测代谢指标。';
+                riskClass = 'risk-low';
+            } else if (probability < 0.5) {
+                message = '当前脂肪肾风险处于中等水平，建议加强体重管理与血糖控制，并咨询医生进行进一步评估。';
+                riskClass = 'risk-medium';
+            } else {
+                message = '当前脂肪肾风险较高，提示可能存在显著的异位脂肪沉积，强烈建议尽快就医，完善肾脏相关检查。';
+                riskClass = 'risk-high';
+            }
+
+            messageDiv.className = 'risk-message ' + riskClass;
+            messageDiv.textContent = message;
+
+            // 显示结果区域
+            document.getElementById('resultSection').classList.add('show');
+
+            // 滚动到结果区域
+            document.getElementById('resultSection').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+    </script>
+</body>
+</html>
